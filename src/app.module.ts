@@ -1,12 +1,13 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+
 import appConfig from './config/app.config';
 import databaseConfig from './config/database.config';
-
-import { envValidationSchema } from './config/env.validation';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { getTypeOrmConfig } from './infrastructure/database/typeorm.config';
 import smtpConfig from './config/smtp.cofig';
+import { envValidationSchema } from './config/env.validation';
+import { getTypeOrmConfig } from './infrastructure/database/typeorm.config';
+import { SmtpStatusService } from './startup/smtp-status.service';
 
 @Module({
   imports: [
@@ -22,5 +23,6 @@ import smtpConfig from './config/smtp.cofig';
         getTypeOrmConfig(configService),
     }),
   ],
+  providers: [SmtpStatusService],
 })
 export class AppModule {}

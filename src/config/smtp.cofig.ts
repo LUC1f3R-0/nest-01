@@ -1,4 +1,8 @@
+import { Logger } from '@nestjs/common';
 import { registerAs } from '@nestjs/config';
+
+const logger = new Logger('test');
+logger.log('this is third');
 
 const smtpConfig = registerAs('smtp', () => ({
   host: process.env.SMTP_HOST ?? '',

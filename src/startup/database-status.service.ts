@@ -6,10 +6,7 @@ import { DataSource } from 'typeorm';
 export class DatabaseStatusService implements OnApplicationBootstrap {
   private readonly logger = new Logger(DatabaseStatusService.name);
 
-  constructor(
-    @InjectDataSource()
-    private readonly dataSource: DataSource,
-  ) {}
+  constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
 
   async onApplicationBootstrap(): Promise<void> {
     try {

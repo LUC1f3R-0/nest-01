@@ -18,7 +18,7 @@ async function bootstrap() {
 
     await app.listen(port, '0.0.0.0');
 
-    logger.log(`server: true`);
+    logger.log('server: true');
     logger.log(`port: ${port}`);
   } catch (error) {
     const message =
@@ -30,4 +30,5 @@ async function bootstrap() {
     process.exit(1);
   }
 }
+
 bootstrap();

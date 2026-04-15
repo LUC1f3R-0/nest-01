@@ -1,4 +1,8 @@
+import { Logger } from '@nestjs/common';
 import { registerAs } from '@nestjs/config';
+
+const logger = new Logger('test');
+logger.log('this is first');
 
 const appConfig = registerAs('app', () => ({
   port: parseInt(process.env.PORT ?? '3000', 10),

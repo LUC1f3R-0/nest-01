@@ -1,4 +1,8 @@
+import { Logger } from '@nestjs/common';
 import { registerAs } from '@nestjs/config';
+
+const logger = new Logger('test');
+logger.log('this is second');
 
 const databaseConfig = registerAs('database', () => ({
   host: process.env.DB_HOST ?? 'localhost',

@@ -1,6 +1,6 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { createSmtpTransporter } from '../infrastructure/mail/mailer.config';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class SmtpStatusService implements OnApplicationBootstrap {
@@ -13,7 +13,7 @@ export class SmtpStatusService implements OnApplicationBootstrap {
 
     try {
       await transporter.verify();
-      this.logger.log('smtp: true');
+      this.logger.log('smtp connection: Success');
     } catch (error) {
       const message =
         error instanceof Error ? error.message : 'Unknown SMTP error';
@@ -21,7 +21,7 @@ export class SmtpStatusService implements OnApplicationBootstrap {
       this.logger.error('smtp: false');
       this.logger.error(message);
     } finally {
-      const closable = transporter as unknown as { close?: () => void };
+      const closable = transporter as { close?: () => void };
       closable.close?.();
     }
   }
